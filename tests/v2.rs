@@ -394,7 +394,7 @@ mod v2 {
         let string = XffValue::from("hello mom");
         let u_num = XffValue::from(u8::MAX);
         let i_num = XffValue::from(i8::MIN);
-        let f_num = XffValue::from(f32::from(42.69));
+        let f_num = XffValue::from(f32::from(42.69_f32));
         let t_bool = XffValue::from(true);
         let f_bool = XffValue::from(false);
         let non = XffValue::Null;
@@ -664,7 +664,7 @@ mod v2 {
             XffValue::from(i16::MIN),
             XffValue::from(i32::MIN),
             XffValue::from(i64::MIN),
-            XffValue::from(f32::from(42.69)),
+            XffValue::from(f32::from(42.69_f32)),
             XffValue::from(f64::from(69.42)),
             XffValue::from("hello".to_string()),
             XffValue::from(tmp),

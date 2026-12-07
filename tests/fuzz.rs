@@ -1,10 +1,9 @@
-use athena::rng_api::RngApi;
 #[allow(unused_imports)]
 use nabu::serde::{
     deserialize_xff_from_buffer, read, remove_file, serialize_xff_to_buffer, write, write_legacy,
 };
 use nabu::{Array, Object, XffValue};
-use tyche::Tyche;
+use tyche::{RngApi, Tyche};
 
 fn get_rng() -> Tyche {
     Tyche::new().expect("Failed to initialize Tyche RNG")

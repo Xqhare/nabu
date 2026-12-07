@@ -85,6 +85,7 @@ pub mod internal {
     pub const CONT: u8 = 0xFF;
 }
 
+#[expect(dead_code, reason = "Forgot to use in v4...")]
 /// Validates that a byte is a valid v4 marker with correct parity.
 pub fn is_valid_v4_marker(byte: u8) -> bool {
     if !athena::byte_bit::is_even_parity(byte) {
