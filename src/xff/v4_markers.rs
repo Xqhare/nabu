@@ -39,15 +39,15 @@ pub mod complex {
     pub const DUR: u8 = 0x22;
     /// UUID
     pub const UUID: u8 = 0xA3;
-    /// DateTime (UTC)
+    /// `DateTime` (UTC)
     pub const DT: u8 = 0x24;
     /// ASCII-TEXT (7-bit)
     pub const ASCI: u8 = 0xA5;
-    /// LocalDateTime
+    /// `LocalDateTime`
     pub const LDT: u8 = 0xA6;
-    /// LocalDate
+    /// `LocalDate`
     pub const LD: u8 = 0x27;
-    /// LocalTime
+    /// `LocalTime`
     pub const LT: u8 = 0x28;
     /// Signed Integer (LEB128)
     pub const SINT: u8 = 0xBD;

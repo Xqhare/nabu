@@ -257,10 +257,10 @@ impl fmt::Display for NabuError {
             }
             NabuError::UnknownXFFVersion(ver) => write!(f, "Unknown XFF version: {ver}"),
             NabuError::InvalidXFFVersion(val, ver) => {
-                write!(f, "Invalid XffValue for XFF version {ver}. Value {val};",)
+                write!(f, "Invalid XffValue for XFF version {ver}. Value {val};")
             }
             NabuError::TruncatedXFFValue(u, v) => {
-                write!(f, "Truncated XFF version {v} value at byte position {u}; ",)
+                write!(f, "Truncated XFF version {v} value at byte position {u}; ")
             }
             NabuError::TruncatedXFFValueChecksum(u, v) => write!(
                 f,

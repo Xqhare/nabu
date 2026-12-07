@@ -1,4 +1,4 @@
-f�#![doc = include_str!("../README.md")]
+�f�#![doc = include_str!("../README.md")]
 #![warn(clippy::pedantic)]
 
 pub mod error;
@@ -235,7 +235,7 @@ tyche = { git = "https://github.com/Xqhare/tyche" }
 name = "bench_v4"
 harness = false
 
-H# Nabu
+&H# Nabu
 
 > [!note]
 > Nabu and its foundational `.xff` specification gurantee the integrity of all data stored.\
@@ -333,8 +333,8 @@ All nomos files follow the syntax defined [here](https://github.com/Xqhare/nomos
 - Storage of a variety of data types
     - Basic data types
         - Strings, Numbers, Boolean's, Null
-        - Naive temporal types (LocalDate, LocalTime, LocalDateTime) and HpFloat
-    - Arrays, Objects, OrderedObjects, Tables, Graphs, Metadata
+        - Naive temporal types (`LocalDate`, `LocalTime`, `LocalDateTime`) and `HpFloat`
+    - Arrays, Objects, `OrderedObjects`, Tables, Graphs, Metadata
     - Arbitrary data
 - Performant
     - 100MB of complex nested data is deserialized in ~480ms (with raw binary blocks processed at over 2.0 GB/s)
@@ -725,12 +725,12 @@ Benchmark cases run on a representative dataset in release mode (measured in tim
 | :--- | :---: | :---: | :---: | :--- |
 | **primitives** | Ser | 328.8 ns | N/A | Null, Booleans, NaN |
 | **primitives** | Deser | 223.4 ns | N/A | Null, Booleans, NaN |
-| **large_array** | Ser | 27.8 µs | 306.87 MB/s | Array of 1000 integers |
-| **large_array** | Deser | 20.1 µs | 424.97 MB/s | Array of 1000 integers |
-| **large_data (1 MB)** | Ser | 1.2 ms | 847.30 MB/s | Raw binary blob |
-| **large_data (1 MB)** | Deser | 490.7 µs | 2037.87 MB/s | Bounded by Slice-by-8 CRC32 |
-| **complex_payload** | Ser | 381.0 µs | 183.99 MB/s | 4-level nested config document |
-| **complex_payload** | Deser | 337.9 µs | 207.49 MB/s | 4-level nested config document |
+| **`large_array`** | Ser | 27.8 µs | 306.87 MB/s | Array of 1000 integers |
+| **`large_array`** | Deser | 20.1 µs | 424.97 MB/s | Array of 1000 integers |
+| **`large_data` (1 MB)** | Ser | 1.2 ms | 847.30 MB/s | Raw binary blob |
+| **`large_data` (1 MB)** | Deser | 490.7 µs | 2037.87 MB/s | Bounded by Slice-by-8 CRC32 |
+| **`complex_payload`** | Ser | 381.0 µs | 183.99 MB/s | 4-level nested config document |
+| **`complex_payload`** | Deser | 337.9 µs | 207.49 MB/s | 4-level nested config document |
 
 - **Raw payload deserialization** hits the hardware computation ceiling at **2.04 GB/s**.
 - **Complex object serialization** is optimized for low-allocation, high-density structures, processing deeply nested configuration payload graphs at **180+ MB/s**.

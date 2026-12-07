@@ -185,7 +185,7 @@ fn serialize_v4_value(value: &XffValue, out: &mut Vec<u8>) -> Result<()> {
             out.push(lt.hour);
             out.push(lt.minute);
             out.push(lt.second);
-            push_leb128_unsigned(lt.subseconds as u128, out);
+            push_leb128_unsigned(u128::from(lt.subseconds), out);
             let checksum = crc32(&out[payload_start..]);
             out.extend_from_slice(&checksum.to_le_bytes());
             out.push(internal::EV);
@@ -200,7 +200,7 @@ fn serialize_v4_value(value: &XffValue, out: &mut Vec<u8>) -> Result<()> {
             out.push(ldt.time.hour);
             out.push(ldt.time.minute);
             out.push(ldt.time.second);
-            push_leb128_unsigned(ldt.time.subseconds as u128, out);
+            push_leb128_unsigned(u128::from(ldt.time.subseconds), out);
             let checksum = crc32(&out[payload_start..]);
             out.extend_from_slice(&checksum.to_le_bytes());
             out.push(internal::EV);
@@ -451,8 +451,8 @@ fn serialize_v4_graph(g: &athena::graph::Graph, out: &mut Vec<u8>) -> Result<()>
         let conn = g.get_connection(idx).unwrap();
         let start = conns_ser.len() as u128;
         let c_start = conns_ser.len();
-        push_leb128_unsigned(conn.from as u128, &mut conns_ser);
-        push_leb128_unsigned(conn.to as u128, &mut conns_ser);
+        push_leb128_unsigned(u128::from(conn.from), &mut conns_ser);
+        push_leb128_unsigned(u128::from(conn.to), &mut conns_ser);
         let c_end = conns_ser.len();
         let c_checksum = crc32(&conns_ser[c_start..c_end]);
         conns_ser.extend_from_slice(&c_checksum.to_le_bytes());

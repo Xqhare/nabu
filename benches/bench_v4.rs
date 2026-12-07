@@ -81,7 +81,9 @@ fn create_complex_mock() -> XffValue {
     preferences.insert("retry_limit".to_string(), XffValue::from(5));
 
     let login_history = XffValue::Array(Array::from(
-        (0..10).map(|i| XffValue::from(1721081700 + i * 3600)).collect::<Vec<_>>()
+        (0..10)
+            .map(|i| XffValue::from(1721081700 + i * 3600))
+            .collect::<Vec<_>>(),
     ));
 
     // Large 1 KB string for bio
@@ -95,12 +97,21 @@ fn create_complex_mock() -> XffValue {
     let mut users_list = Vec::with_capacity(50);
     for i in 0..50 {
         let mut user = Object::new();
-        user.insert("id".to_string(), XffValue::Uuid(nabu::Uuid::new([i as u8; 16])));
-        user.insert("username".to_string(), XffValue::Ascii(athena::XffString::from(format!("user_{}", i))));
-        user.insert("permissions".to_string(), XffValue::Array(Array::from(vec![
-            XffValue::from("read"),
-            XffValue::from("write"),
-        ])));
+        user.insert(
+            "id".to_string(),
+            XffValue::Uuid(nabu::Uuid::new([i as u8; 16])),
+        );
+        user.insert(
+            "username".to_string(),
+            XffValue::Ascii(athena::XffString::from(format!("user_{}", i))),
+        );
+        user.insert(
+            "permissions".to_string(),
+            XffValue::Array(Array::from(vec![
+                XffValue::from("read"),
+                XffValue::from("write"),
+            ])),
+        );
         user.insert("profile".to_string(), XffValue::Object(profile.clone()));
         users_list.push(XffValue::Object(user));
     }
@@ -130,7 +141,11 @@ fn create_complex_mock() -> XffValue {
     for i in 0..5 {
         let from = nodes[i];
         let to = nodes[(i + 1) % 5];
-        let _ = graph.add_connection(from, to, XffValue::from(format!("link_{}_to_{}", i, (i + 1) % 5)));
+        let _ = graph.add_connection(
+            from,
+            to,
+            XffValue::from(format!("link_{}_to_{}", i, (i + 1) % 5)),
+        );
     }
     let network_graph = XffValue::Graph(graph);
 
@@ -157,7 +172,10 @@ fn create_complex_mock() -> XffValue {
     system_status.insert("msg".to_string(), XffValue::from("healthy"));
 
     let mut root = Object::new();
-    root.insert("metadata".to_string(), XffValue::Metadata(nabu::Metadata::from(metadata)));
+    root.insert(
+        "metadata".to_string(),
+        XffValue::Metadata(nabu::Metadata::from(metadata)),
+    );
     root.insert("config".to_string(), XffValue::Object(config));
     root.insert("system_status".to_string(), XffValue::Object(system_status));
 
@@ -376,25 +394,24 @@ fn main() {
 
     // Case 6: Realistic Complex Payload (deeply nested config/metadata/users/tables/graphs)
     let complex_val = create_complex_mock();
-    let buf_complex = serialize_xff_to_buffer(vec![complex_val.clone()], 4).expect("Failed serialization");
+    let buf_complex =
+        serialize_xff_to_buffer(vec![complex_val.clone()], 4).expect("Failed serialization");
 
     run_bench(
         "complex_payload",
         "Ser",
         1000,
-        || {
-            serialize_xff_to_buffer(vec![complex_val.clone()], 4).unwrap()
-        },
-        Some(buf_complex.len())
-    ).print();
+        || serialize_xff_to_buffer(vec![complex_val.clone()], 4).unwrap(),
+        Some(buf_complex.len()),
+    )
+    .print();
 
     run_bench(
         "complex_payload",
         "Deser",
         1000,
-        || {
-            deserialize_xff_from_buffer(&buf_complex).unwrap()
-        },
-        Some(buf_complex.len())
-    ).print();
+        || deserialize_xff_from_buffer(&buf_complex).unwrap(),
+        Some(buf_complex.len()),
+    )
+    .print();
 }
