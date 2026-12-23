@@ -66,7 +66,7 @@ fn check_file_checksum(content: &mut VecDeque<u8>, crc_table: &Crc32Table) -> bo
     content.pop_back();
 
     let file_checksum: u32 = u32::from_le_bytes(checksum);
-    debug_assert!(content.len() == content.as_slices().0.len());
+    debug_assert_eq!(content.len(), content.as_slices().0.len());
     if file_checksum == crc32_with_table(content.as_slices().0, crc_table) {
         // push last back
         content.push_back(last.unwrap());
